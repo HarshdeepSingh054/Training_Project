@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AEGISAI</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <h2>AEGIS</h2>
+            <span>v1.0</span>
+          </div>
+        </div>
+        <nav class="navigation">
+          <a href="#" class="nav-item active"
+            ><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a
+          >
+          <a href="#" class="nav-item"
+            ><i class="fa-solid fa-shield-virus"></i
+            ><span>Security Scan</span></a
+          >
+          <a href="#" class="nav-item"
+            ><i class="fa-solid fa-microchip"></i><span>Processes</span></a
+          >
+          <a href="#" class="nav-item"
+            ><i class="fa-solid fa-hard-drive"></i><span>Storage</span></a
+          >
+          <a href="#" class="nav-item" id="historyNav">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Scan History</span>
+          </a>
+          <a href="#" class="nav-item" id="quarantineNav">
+            <i class="fa-solid fa-box-archive"></i>
+            <span>Quarantine</span>
+          </a>
+          <a href="#" class="nav-item" id="usbScannerNav">
+            <i class="fa-solid fa-usb"></i>
+            <span>USB Scanner</span>
+          </a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="system-status">
+            <div class="status-dot"></div>
+            <div>
+              <p>System Status</p>
+              <span>Monitoring Active</span>
+            </div>
+          </div>
+          <div class="version">PC Security Dashboard v1.0</div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-header">
+          <div>
+            <p class="welcome-text">SYSTEM OVERVIEW</p>
+            <h1>Computer Health Dashboard</h1>
+          </div>
+          <div class="header-right">
+            <div class="last-scan">
+              <i class="fa-regular fa-clock"></i>
+              <div>
+                <span>Last Scan</span
+                ><strong id="lastScan">Not scanned yet</strong>
+              </div>
+            </div>
+            <button class="profile-button" aria-label="Profile">
+              <i class="fa-solid fa-user"></i>
+            </button>
+          </div>
+        </header>
+
+        <section class="health-banner">
+          <div class="health-info">
+            <div class="health-icon">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div>
+              <span class="section-label">OVERALL SYSTEM HEALTH</span>
+              <h2 id="overallStatus">System Health: Analyzing...</h2>
+              <p id="healthMessage">
+                Analyzing your computer health and security.
+              </p>
+            </div>
+          </div>
+          <button class="scan-button" id="scanButton">
+            <i class="fa-solid fa-magnifying-glass"></i> Run Full Scan
+          </button>
+        </section>
+
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="card-header">
+              <div class="card-title">
+                <i class="fa-solid fa-microchip"></i><span>CPU Usage</span>
+              </div>
+              <span class="status-badge normal">NORMAL</span>
+            </div>
+            <div class="stat-value">
+              <strong id="cpuValue">--</strong><span>%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill cpu-progress" id="cpuProgress"></div>
+            </div>
+            <p class="card-description">Processor utilization</p>
+          </div>
+          <div class="stat-card">
+            <div class="card-header">
+              <div class="card-title">
+                <i class="fa-solid fa-memory"></i><span>Memory Usage</span>
+              </div>
+              <span class="status-badge normal">NORMAL</span>
+            </div>
+            <div class="stat-value">
+              <strong id="ramValue">--</strong><span>%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill ram-progress" id="ramProgress"></div>
+            </div>
+            <p class="card-description">RAM utilization</p>
+          </div>
+          <div class="stat-card">
+            <div class="card-header">
+              <div class="card-title">
+                <i class="fa-solid fa-hard-drive"></i><span>Storage</span>
+              </div>
+              <span class="status-badge normal">NORMAL</span>
+            </div>
+            <div class="stat-value">
+              <strong id="storageValue">--</strong><span>%</span>
+            </div>
+            <div class="progress-bar">
+              <div
+                class="progress-fill storage-progress"
+                id="storageProgress"
+              ></div>
+            </div>
+            <p class="card-description">Disk space used</p>
+          </div>
+          <div class="stat-card">
+            <div class="card-header">
+              <div class="card-title">
+                <i class="fa-solid fa-shield-halved"></i><span>Security</span>
+              </div>
+              <span class="status-badge secure">SECURE</span>
+            </div>
+            <div class="security-score">
+              <strong id="securityScore">--</strong><span>/100</span>
+            </div>
+            <div class="security-bar">
+              <div class="security-fill" id="securityProgress"></div>
+            </div>
+            <p class="card-description">Security assessment</p>
+          </div>
+        </section>
+
+        <!-- ==========================================
+     AEGISAI INVESTIGATION DASHBOARD
+     ========================================== -->
+
+        <section
+          class="dashboard-card"
+          id="investigationDashboard"
+          style="margin-bottom: 25px"
+        >
+          <div class="dashboard-card-header">
+            <div>
+              <span class="section-label"> SECURITY INVESTIGATION </span>
+
+              <h3>Investigation Overview</h3>
+
+              <button
+                id="exportInvestigationButton"
+                style="
+                  margin-top: 15px;
+                  padding: 10px 18px;
+                  background: #0d9488;
+                  color: white;
+                  border: none;
+                  border-radius: 8px;
+                  cursor: pointer;
+                  font-weight: bold;
+                "
+              >
+                <i class="fa-solid fa-file-arrow-down"></i>
+                Export Investigation Report
+              </button>
+              <button
+                id="exportInvestigationPDFButton"
+                style="
+                  margin-top: 10px;
+                  padding: 10px 18px;
+                  background: #2563eb;
+                  color: white;
+                  border: none;
+                  border-radius: 8px;
+                  cursor: pointer;
+                  font-weight: bold;
+                "
+              >
+                <i class="fa-solid fa-file-pdf"></i>
+                Export Investigation PDF
+              </button>
+
+              <p>Correlated security observations and event timeline.</p>
+            </div>
+
+            <i class="fa-solid fa-magnifying-glass-chart header-icon"></i>
+          </div>
+
+          <!-- Investigation Summary Cards -->
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="card-title">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>Total Investigations</span>
+              </div>
+
+              <div class="stat-value">
+                <strong id="investigationTotal">--</strong>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="card-title">
+                <i class="fa-solid fa-network-wired"></i>
+                <span>Process + Network</span>
+              </div>
+
+              <div class="stat-value">
+                <strong id="processNetworkCount">--</strong>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="card-title">
+                <i class="fa-solid fa-play"></i>
+                <span>Process + Startup</span>
+              </div>
+
+              <div class="stat-value">
+                <strong id="processStartupCount">--</strong>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="card-title">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>Observations</span>
+              </div>
+
+              <div class="stat-value">
+                <strong id="observationCount">--</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Security Timeline -->
+
+          <div style="margin-top: 25px">
+            <div class="dashboard-card-header">
+              <div>
+                <span class="section-label"> EVENT HISTORY </span>
+
+                <h3>Recent Security Timeline</h3>
+              </div>
+            </div>
+
+            <div id="recentTimeline" style="overflow-x: auto">
+              Loading security timeline...
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-grid">
+          <!-- ==========================================
+     PROCESS MONITORING SECTION
+     ========================================== -->
+
+          <section id="processSection" class="dashboard-section">
+            <div class="section-header">
+              <div>
+                <span class="section-kicker">SECURITY MONITOR</span>
+                <h2>Process Monitoring</h2>
+                <p>
+                  Monitor running processes and identify suspicious activity.
+                </p>
+              </div>
+
+              <button id="refreshProcessesBtn" class="scan-btn">
+                <i class="fa-solid fa-rotate"></i>
+                Refresh Processes
+              </button>
+            </div>
+
+            <!-- Process Summary -->
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon">
+                  <i class="fa-solid fa-microchip"></i>
+                </div>
+
+                <div>
+                  <span class="stat-label"> Total Processes </span>
+
+                  <strong id="totalProcesses"> 0 </strong>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon">
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <div>
+                  <span class="stat-label"> Suspicious Processes </span>
+
+                  <strong id="suspiciousProcesses"> 0 </strong>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div>
+                  <span class="stat-label"> Process Security </span>
+
+                  <strong id="processSecurityStatus"> NORMAL </strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Process Information -->
+
+            <div class="card process-monitor-card">
+              <div class="card-header">
+                <div>
+                  <span class="section-kicker"> LIVE ANALYSIS </span>
+
+                  <h3>Running Process Security</h3>
+                </div>
+
+                <span id="processStatusBadge" class="status-badge safe">
+                  NORMAL
+                </span>
+              </div>
+
+              <div id="processMessage" class="process-message">
+                Loading process information...
+              </div>
+
+              <!-- Suspicious Processes -->
+
+              <div
+                id="suspiciousProcessList"
+                class="suspicious-process-list"
+              ></div>
+              <!-- All Running Processes -->
+              <div class="process-list-section">
+                <h3>All Running Processes</h3>
+
+                <input
+                  type="text"
+                  id="processSearchInput"
+                  placeholder="Search process name or PID..."
+                />
+
+                <div id="allProcessesList">Loading processes...</div>
+              </div>
+            </div>
+          </section>
+          <div class="dashboard-card security-overview">
+            <div class="dashboard-card-header">
+              <div>
+                <span class="section-label">SECURITY ANALYSIS</span>
+                <h3>Security Overview</h3>
+              </div>
+              <i class="fa-solid fa-shield-halved header-icon"></i>
+            </div>
+            <div class="security-items">
+              <div class="security-item">
+                <div class="item-icon safe">
+                  <i class="fa-solid fa-check"></i>
+                </div>
+                <div>
+                  <strong>Threat Detection</strong
+                  ><span id="threatStatus">Checking system...</span>
+                </div>
+                <b>--</b>
+              </div>
+              <div class="security-item">
+                <div class="item-icon safe">
+                  <i class="fa-solid fa-check"></i>
+                </div>
+                <div>
+                  <strong>Suspicious Processes</strong
+                  ><span id="processStatus">Checking processes...</span>
+                </div>
+                <b>--</b>
+              </div>
+              <div class="security-item">
+                <div class="item-icon safe">
+                  <i class="fa-solid fa-check"></i>
+                </div>
+                <div>
+                  <strong>Unauthorized Access</strong
+                  ><span id="accessStatus">Monitoring system activity...</span>
+                </div>
+                <b>--</b>
+              </div>
+            </div>
+          </div>
+          <div class="dashboard-card">
+            <div class="dashboard-card-header">
+              <div>
+                <span class="section-label">REAL-TIME MONITORING</span>
+                <h3>System Activity</h3>
+              </div>
+              <span class="live-indicator"><span></span> LIVE</span>
+            </div>
+            <div class="activity-chart">
+              <div class="chart-placeholder">
+                <i class="fa-solid fa-chart-area"></i>
+                <p><canvas id="activityChart"></canvas></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-card recent-events">
+          <div class="dashboard-card-header">
+            <div>
+              <span class="section-label">ACTIVITY LOG</span>
+              <h3>Recent System Events</h3>
+            </div>
+            <button class="view-all">
+              View All <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+          <div class="empty-events">
+            <i class="fa-solid fa-list-check"></i>
+            <p>No system events recorded yet</p>
+            <span>Run a scan to begin monitoring your computer.</span>
+          </div>
+        </section>
+        <section class="dashboard-card malware-scan-card">
+          <div class="dashboard-card-header">
+            <div>
+              <span class="section-label"> SECURITY SCANNER </span>
+
+              <h3>Suspicious File Scanner</h3>
+            </div>
+
+            <i class="fa-solid fa-virus-slash header-icon"></i>
+          </div>
+
+          <div class="scanner-controls">
+            <input
+              type="text"
+              id="scanPath"
+              placeholder="Enter folder path, e.g. C:\Users\harsh\Downloads"
+            />
+
+            <button id="fileScanButton" class="scan-button">
+              <i class="fa-solid fa-magnifying-glass"></i>
+
+              Scan Folder
+            </button>
+          </div>
+
+          <div id="fileScanStatus" class="file-scan-status">Ready to scan</div>
+
+          <div id="fileScanResults" class="file-scan-results">
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <p>Enter a folder path and start a scan.</p>
+          </div>
+        </section>
+
+        <section
+          class="dashboard-card"
+          id="historySection"
+          style="display: none; margin-top: 25px"
+        >
+          <!-- Statistics -->
+
+          <section id="statisticsSection" class="stats-grid">
+            <div class="stat-card">
+              <div class="card-header">
+                <div class="card-title">
+                  <i class="fa-solid fa-database"></i>
+                  <span>Total Scans</span>
+                </div>
+              </div>
+
+              <div class="stat-value">
+                <strong id="totalScans">0</strong>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="card-header">
+                <div class="card-title">
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                  <span>High Threats</span>
+                </div>
+              </div>
+
+              <div class="stat-value">
+                <strong id="highThreats">0</strong>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="card-header">
+                <div class="card-title">
+                  <i class="fa-solid fa-circle-exclamation"></i>
+                  <span>Medium Threats</span>
+                </div>
+              </div>
+
+              <div class="stat-value">
+                <strong id="mediumThreats">0</strong>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="card-header">
+                <div class="card-title">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <span>Low Threats</span>
+                </div>
+              </div>
+
+              <div class="stat-value">
+                <strong id="lowThreats">0</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scan History -->
+
+          <div class="dashboard-card-header">
+            <div>
+              <span class="section-label"> SCAN HISTORY </span>
+
+              <h3>Previous Security Scans</h3>
+            </div>
+
+            <i class="fa-solid fa-clock-rotate-left header-icon"></i>
+          </div>
+
+          <div id="historyTable" style="overflow-x: auto">
+            Loading history...
+          </div>
+        </section>
+
+        <!-- ==========================================
+     QUARANTINE MANAGER
+     ========================================== -->
+
+        <section
+          class="dashboard-card"
+          id="quarantineSection"
+          style="display: none; margin-top: 25px"
+        >
+          <div class="dashboard-card-header">
+            <div>
+              <span class="section-label"> QUARANTINE MANAGER </span>
+
+              <h3>Quarantined Files</h3>
+            </div>
+
+            <i class="fa-solid fa-box-archive header-icon"></i>
+          </div>
+
+          <div id="quarantineTable" style="overflow-x: auto">
+            Loading quarantine history...
+          </div>
+        </section>
+
+        <!-- ==========================================
+     USB SECURITY SCANNER
+     ========================================== -->
+
+        <section
+          class="dashboard-card"
+          id="usbScannerSection"
+          style="display: none; margin-top: 25px"
+        >
+          <div class="dashboard-card-header">
+            <div>
+              <span class="section-label">REMOVABLE DEVICE SECURITY</span>
+              <h3>USB Drive Security Scanner</h3>
+              <p>
+                Scan USB files for potentially suspicious executables and
+                disguised file extensions.
+              </p>
+            </div>
+
+            <i class="fa-brands fa-usb header-icon"></i>
+          </div>
+
+          <div class="scanner-controls">
+            <select id="usbDriveSelect">
+              <option value="">Detecting USB drives...</option>
+            </select>
+
+            <button type="button" id="refreshUsbDrivesButton" class="scan-btn">
+              <i class="fa-solid fa-rotate"></i>
+              Refresh Drives
+            </button>
+
+            <button type="button" id="scanUsbButton" class="scan-button">
+              <i class="fa-solid fa-shield-halved"></i>
+              Scan USB
+            </button>
+          </div>
+
+          <div id="usbScanStatus" class="file-scan-status">Ready to scan</div>
+
+          <div id="usbScanResults" class="file-scan-results">
+            <i class="fa-solid fa-usb"></i>
+            <p>Select a USB drive and click Scan USB.</p>
+          </div>
+        </section>
+
+        <footer>
+          <span>AI Health Checker © 2026</span>
+          <span>System monitoring and security analysis platform</span>
+        </footer>
+      </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
